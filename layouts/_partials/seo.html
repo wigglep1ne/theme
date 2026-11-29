@@ -1,11 +1,18 @@
 {{ $description := .Description | default site.Params.description | default site.Params.author }}
 {{ $title := site.Title }}
 {{ if not .IsHome }}{{ $title = printf "%s · %s" .Title site.Title }}{{ end }}
+{{ $seo := site.Params.seo | default dict }}
+{{ $schemaType := $seo.pageType | default "WebPage" }}
+{{ $openGraphType := $seo.pageOpenGraphType | default "article" }}
+{{ if .IsHome }}
+  {{ $schemaType = $seo.homeType | default "WebSite" }}
+  {{ $openGraphType = $seo.homeOpenGraphType | default "website" }}
+{{ end }}
 {{ $sameAs := slice }}
 {{ range (slice site.Params.github site.Params.linkedin site.Params.twitter site.Params.reddit) }}
   {{ with . }}{{ $sameAs = $sameAs | append . }}{{ end }}
 {{ end }}
-{{ $schema := dict "@context" "https://schema.org" "@type" (cond .IsHome "Person" "WebPage") "name" site.Params.author "url" .Permalink }}
+{{ $schema := dict "@context" "https://schema.org" "@type" $schemaType "name" site.Params.author "url" .Permalink }}
 {{ with site.Params.email }}{{ $schema = merge $schema (dict "email" .) }}{{ end }}
 {{ if $sameAs }}{{ $schema = merge $schema (dict "sameAs" $sameAs) }}{{ end }}
 
@@ -16,7 +23,7 @@
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $description }}">
 <meta property="og:url" content="{{ .Permalink }}">
-<meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
+<meta property="og:type" content="{{ $openGraphType }}">
 <meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:locale" content="{{ site.Language.Locale }}">
 

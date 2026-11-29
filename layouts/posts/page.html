@@ -1,0 +1,34 @@
+{{ define "main" }}
+  {{ $blog := site.Params.blog | default dict }}
+  {{ $dateFormat := $blog.dateFormat | default "January 2, 2006" }}
+  {{ $asset := resources.Get "assets/js/post-search.js" | minify | fingerprint }}
+  <article class="post-page">
+    {{ partials.Include "post-submenu.html" . }}
+    {{ if $blog.search }}{{ partials.Include "post-search.html" . }}{{ end }}
+
+    <header class="post-header">
+      {{ with $blog.articleKicker }}<p class="post-kicker">{{ . }}</p>{{ else }}<p class="post-kicker">{{ T "blog_article" }}</p>{{ end }}
+      <h1>{{ .Title }}</h1>
+      <div class="post-meta">
+        {{ with .Date }}<time datetime="{{ .Format "2006-01-02" }}">{{ .Format $dateFormat }}</time>{{ end }}
+        {{ if .Draft }}<span class="post-draft">{{ T "blog_draft" }}</span>{{ end }}
+      </div>
+      {{ partials.Include "post-taxonomies.html" . }}
+    </header>
+
+    <div class="post-layout">
+      {{ if $blog.showTableOfContents }}
+        {{ with .TableOfContents }}
+          <aside class="post-toc">
+            <h2>{{ $blog.contentsTitle | default (T "blog_contents") }}</h2>
+            {{ . }}
+          </aside>
+        {{ end }}
+      {{ end }}
+      <div class="post-content">{{ .Content }}</div>
+    </div>
+
+    {{ partials.Include "post-navigation.html" . }}
+  </article>
+  {{ if $blog.search }}<script src="{{ $asset.RelPermalink }}" integrity="{{ $asset.Data.Integrity }}" defer></script>{{ end }}
+{{ end }}

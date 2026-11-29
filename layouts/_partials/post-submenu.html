@@ -1,0 +1,5 @@
+{{ with site.Menus.blog }}
+  <nav class="post-submenu" aria-label="{{ T "blog_navigation" }}">
+    {{ range . }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}
+  </nav>
+{{ end }}

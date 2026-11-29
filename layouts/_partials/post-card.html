@@ -1,0 +1,11 @@
+{{ $blog := site.Params.blog | default dict }}
+{{ $dateFormat := $blog.dateFormat | default "January 2, 2006" }}
+<article class="post-card">
+  <p class="post-card-meta">
+    {{ with .Date }}<time datetime="{{ .Format "2006-01-02" }}">{{ .Format $dateFormat }}</time>{{ end }}
+    {{ if .Draft }}<span class="post-draft">{{ T "blog_draft" }}</span>{{ end }}
+  </p>
+  <h2><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
+  {{ with .Summary }}<p>{{ . | plainify }}</p>{{ end }}
+  {{ partials.Include "post-taxonomies.html" . }}
+</article>

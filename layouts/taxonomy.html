@@ -1,0 +1,23 @@
+{{ define "main" }}
+  {{ $blog := site.Params.blog | default dict }}
+  {{ $asset := resources.Get "assets/js/post-search.js" | minify | fingerprint }}
+  <section class="taxonomy-page">
+    {{ partials.Include "post-submenu.html" . }}
+    {{ if $blog.search }}{{ partials.Include "post-search.html" . }}{{ end }}
+
+    <header class="post-section-header">
+      <p class="post-kicker">{{ $blog.taxonomyKicker | default (T "blog_browse_posts") }}</p>
+      <h1>{{ .Title }}</h1>
+    </header>
+
+    <div class="taxonomy-list">
+      {{ range .Data.Terms.Alphabetical }}
+        <a class="taxonomy-card" href="{{ .Page.RelPermalink }}">
+          <span>{{ .Page.LinkTitle }}</span>
+          <span>{{ .Count }}</span>
+        </a>
+      {{ end }}
+    </div>
+  </section>
+  {{ if $blog.search }}<script src="{{ $asset.RelPermalink }}" integrity="{{ $asset.Data.Integrity }}" defer></script>{{ end }}
+{{ end }}

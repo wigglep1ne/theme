@@ -1,0 +1,8 @@
+{{ $paginator := .paginator }}
+{{ if gt $paginator.TotalPages 1 }}
+  <nav class="post-pagination" data-post-pagination aria-label="{{ T "blog_pagination" }}">
+    {{ with $paginator.Prev }}<a rel="prev" href="{{ .URL }}">{{ T "blog_previous_page" }}</a>{{ end }}
+    <span>{{ T "blog_page" }} {{ $paginator.PageNumber }} {{ T "blog_of" }} {{ $paginator.TotalPages }}</span>
+    {{ with $paginator.Next }}<a rel="next" href="{{ .URL }}">{{ T "blog_next_page" }}</a>{{ end }}
+  </nav>
+{{ end }}

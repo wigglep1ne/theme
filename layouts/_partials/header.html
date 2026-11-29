@@ -1,9 +1,9 @@
 <header>
   {{ $brandURL := site.Params.brandURL | default site.BaseURL }}
-  <nav class="site-nav" aria-label="Primary navigation">
+  <nav class="site-nav" aria-label="{{ T "navigation_primary" }}">
     <a href="{{ $brandURL }}" class="brand">{{ site.Params.author }}</a>
     <div class="nav-menu">
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open menu">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="{{ T "navigation_open_menu" }}" data-label-open="{{ T "navigation_open_menu" }}" data-label-close="{{ T "navigation_close_menu" }}">
         <span aria-hidden="true"></span>
         <span aria-hidden="true"></span>
         <span aria-hidden="true"></span>
@@ -12,7 +12,7 @@
         {{ range site.Menus.main }}
           <a href="{{ .URL }}">{{ .Name }}</a>
         {{ end }}
-        <button class="theme-btn" type="button" aria-label="Toggle theme">☀</button>
+        <button class="theme-btn" type="button" aria-label="{{ T "navigation_toggle_theme" }}">☀</button>
       </div>
     </div>
   </nav>

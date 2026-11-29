@@ -23,7 +23,7 @@
     if (menuToggle && navigationMenu) {
       function setMenuOpen(isOpen) {
         menuToggle.setAttribute('aria-expanded', String(isOpen));
-        menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+        menuToggle.setAttribute('aria-label', isOpen ? menuToggle.dataset.labelClose : menuToggle.dataset.labelOpen);
         navigationMenu.classList.toggle('is-open', isOpen);
       }
 

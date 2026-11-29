@@ -1,0 +1,10 @@
+{{ $paginator := .paginator }}
+{{ if $paginator.Pages }}
+  <div class="post-list" data-post-listing>
+    {{ range $paginator.Pages }}
+      {{ partials.Include "post-card.html" . }}
+    {{ end }}
+  </div>
+{{ else }}
+  <p class="empty-posts">{{ T "blog_empty_posts" }}</p>
+{{ end }}

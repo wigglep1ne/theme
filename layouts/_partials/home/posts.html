@@ -1,0 +1,23 @@
+{{ $page := .page }}
+{{ $home := .home }}
+{{ $blog := site.Params.blog | default dict }}
+{{ $section := $home.section | default $blog.section }}
+{{ $pageSize := $home.pageSize | default $blog.pageSize }}
+<section class="post-section">
+  {{ partials.Include "post-submenu.html" $page }}
+  {{ if $blog.search }}{{ partials.Include "post-search.html" $page }}{{ end }}
+
+  <header class="post-section-header">
+    {{ with $home.kicker }}<p class="post-kicker">{{ . }}</p>{{ end }}
+    <h1>{{ $home.title | default $page.Title }}</h1>
+    {{ with $home.description | default $page.Description }}<p>{{ . }}</p>{{ end }}
+    {{ with $page.Content }}<div class="home-content">{{ . }}</div>{{ end }}
+  </header>
+
+  {{ $posts := where site.RegularPages "Section" $section }}
+  {{ partials.Include "paginated-posts.html" (dict "page" $page "pages" ($posts.ByDate.Reverse) "pageSize" $pageSize) }}
+</section>
+{{ if $blog.search }}
+  {{ $asset := resources.Get "assets/js/post-search.js" | minify | fingerprint }}
+  <script src="{{ $asset.RelPermalink }}" integrity="{{ $asset.Data.Integrity }}" defer></script>
+{{ end }}

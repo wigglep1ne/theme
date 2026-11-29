@@ -1,0 +1,17 @@
+{{ define "main" }}
+  {{ $blog := site.Params.blog | default dict }}
+  {{ $pageSize := $blog.pageSize }}
+  {{ $asset := resources.Get "assets/js/post-search.js" | minify | fingerprint }}
+  <section class="post-section">
+    {{ partials.Include "post-submenu.html" . }}
+    {{ if $blog.search }}{{ partials.Include "post-search.html" . }}{{ end }}
+
+    <header class="post-section-header">
+      <p class="post-kicker">{{ .Data.Singular | title }}</p>
+      <h1>{{ .Title }}</h1>
+    </header>
+
+    {{ partials.Include "paginated-posts.html" (dict "page" . "pages" (.Pages.ByDate.Reverse) "pageSize" $pageSize) }}
+  </section>
+  {{ if $blog.search }}<script src="{{ $asset.RelPermalink }}" integrity="{{ $asset.Data.Integrity }}" defer></script>{{ end }}
+{{ end }}

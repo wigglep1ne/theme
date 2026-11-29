@@ -1,0 +1,92 @@
+{{ define "main" }}
+  {{ $contact := site.Params.contact | default dict }}
+  {{ $publicKeyURL := "" }}
+  {{ with $contact.publicKeyURL }}{{ $publicKeyURL = . | absURL }}{{ end }}
+  {{ $canEncrypt := and $contact.encryptionEnabled $publicKeyURL $contact.openpgpScriptURL }}
+  {{ $formTitle := $contact.formTitle | default (T "contact_form_title") }}
+  {{ $formDescription := $contact.formDescription | default (T "contact_form_description") }}
+  {{ $encryptedFields := $contact.encryptedFields | default slice }}
+  {{ $asset := resources.Get "assets/js/contact.js" | minify | fingerprint }}
+  <article class="contact-page">
+    <header class="contact-header">
+      {{ with .Title }}<h1>{{ . }}</h1>{{ end }}
+      {{ with .Content }}<div>{{ . }}</div>{{ end }}
+    </header>
+
+    <div class="contact-grid">
+      <section class="contact-panel">
+        <h2>{{ $formTitle }}</h2>
+        {{ with $formDescription }}<p class="contact-description">{{ . }}</p>{{ end }}
+
+        {{ with $contact.endpoint }}
+          <form class="contact-form" method="post" action="{{ . }}"
+            data-contact-form
+            data-public-key-url="{{ $publicKeyURL }}"
+            data-encrypted-fields="{{ delimit $encryptedFields "," }}"
+            data-error-unavailable="{{ T "contact_error_unavailable" }}"
+            data-error-load-key="{{ T "contact_error_load_key" }}"
+            data-error-key-cannot-encrypt="{{ T "contact_error_key_cannot_encrypt" }}"
+            data-error-request="{{ T "contact_error_request" }}"
+            data-success="{{ T "contact_success" }}"
+            data-label-encrypting="{{ T "contact_encrypting" }}"
+            data-label-sending="{{ T "contact_sending" }}"
+            data-label-submit="{{ T "contact_submit" }}">
+            <div class="contact-honeypot" aria-hidden="true">
+              <label for="contact-honeypot">{{ T "contact_honeypot_label" }}</label>
+              <input id="contact-honeypot" name="{{ $contact.honeypotField | default "hp" }}" type="text" autocomplete="off" tabindex="-1">
+            </div>
+
+            {{ range $contact.fields }}
+              {{ $field := . }}
+              {{ $fieldName := $field.name }}
+              {{ $fieldType := $field.type | default "text" }}
+              <div class="contact-field">
+                <label for="contact-{{ $fieldName }}">{{ $field.label }}</label>
+                {{ if eq $fieldType "textarea" }}
+                  <textarea id="contact-{{ $fieldName }}" name="{{ $fieldName }}" rows="{{ $field.rows | default 5 }}" {{ if $field.required }}required{{ end }}></textarea>
+                {{ else }}
+                  <input id="contact-{{ $fieldName }}" name="{{ $fieldName }}" type="{{ $fieldType }}" {{ if $field.required }}required{{ end }}>
+                {{ end }}
+              </div>
+            {{ end }}
+
+            {{ if $canEncrypt }}
+              <div class="encryption-option">
+                <label for="encrypt-message">
+                  <input id="encrypt-message" type="checkbox">
+                  {{ $contact.encryptLabel | default (T "contact_encrypt_label") }}
+                </label>
+                <p>{{ $contact.encryptHelp | default (T "contact_encrypt_help") }}</p>
+              </div>
+            {{ end }}
+            <button type="submit" data-submit-button>{{ T "contact_submit" }}</button>
+          </form>
+          <div class="contact-toast" role="status" aria-live="polite" hidden></div>
+        {{ else }}
+          <p>{{ T "contact_form_not_configured" }}</p>
+        {{ end }}
+
+        {{ with site.Params.email }}
+          <p class="contact-email">{{ $contact.emailPrompt | default (T "contact_email_prompt") }} <a href="mailto:{{ . }}">{{ . }}</a></p>
+        {{ end }}
+      </section>
+
+      {{ with $publicKeyURL }}
+        <section class="contact-panel contact-key-panel">
+          <h2>{{ $contact.keyTitle | default (T "contact_key_title") }}</h2>
+          <p class="contact-description">{{ $contact.keyDescription | default (T "contact_key_description") }}</p>
+          <pre data-pgp-block data-public-key-url="{{ . }}" data-load-error="{{ T "contact_key_load_error" }}"></pre>
+          <div class="contact-key-actions">
+            <button type="button" data-copy-key data-copied-label="{{ T "contact_copied" }}" data-copy-failed-label="{{ T "contact_copy_failed" }}">{{ $contact.copyLabel | default (T "contact_copy") }}</button>
+            <a href="{{ . }}" download>{{ $contact.downloadLabel | default (T "contact_download") }}</a>
+          </div>
+        </section>
+      {{ end }}
+    </div>
+  </article>
+
+  {{ if and $canEncrypt $contact.openpgpScriptURL }}
+    <script src="{{ $contact.openpgpScriptURL }}" {{ with $contact.openpgpIntegrity }}integrity="{{ . }}"{{ end }} crossorigin="anonymous" defer></script>
+  {{ end }}
+  <script src="{{ $asset.RelPermalink }}" integrity="{{ $asset.Data.Integrity }}" defer></script>
+{{ end }}

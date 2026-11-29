@@ -1,0 +1,11 @@
+{{ $page := . }}
+{{ range site.Params.blog.taxonomies }}
+  {{ $taxonomy := . }}
+  {{ with $page.GetTerms $taxonomy.name }}
+    <p class="post-taxonomies"><span>{{ $taxonomy.label | default $taxonomy.name }}:</span>
+      {{ range $index, $term := . }}
+        {{ if $index }}, {{ end }}<a href="{{ $term.RelPermalink }}">{{ $term.LinkTitle }}</a>
+      {{ end }}
+    </p>
+  {{ end }}
+{{ end }}

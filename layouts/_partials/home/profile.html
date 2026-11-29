@@ -1,0 +1,17 @@
+{{ $page := .page }}
+{{ $home := .home }}
+<section class="home-profile">
+  {{ with $home.title | default site.Params.author }}<h1>{{ . }}</h1>{{ end }}
+  {{ with $home.email | default site.Params.email }}
+    <p><a href="mailto:{{ . }}">{{ . }}</a></p>
+  {{ end }}
+  {{ with $home.description | default $page.Description | default site.Params.description }}<p>{{ . }}</p>{{ end }}
+  {{ with $page.Content }}<div class="home-content">{{ . }}</div>{{ end }}
+  {{ with $home.links }}
+    <nav class="home-links" aria-label="{{ T "navigation_primary" }}">
+      {{ range . }}
+        <a href="{{ .url }}">{{ .name }}</a>
+      {{ end }}
+    </nav>
+  {{ end }}
+</section>

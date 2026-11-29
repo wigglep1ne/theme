@@ -1,0 +1,12 @@
+{{ $page := .page }}
+{{ $pages := .pages }}
+{{ $pageSize := .pageSize }}
+{{ if $pageSize }}
+  {{ $paginator := $page.Paginate $pages $pageSize }}
+  {{ partials.Include "post-list.html" (dict "paginator" $paginator) }}
+  {{ partials.Include "pagination.html" (dict "paginator" $paginator) }}
+{{ else }}
+  {{ $paginator := $page.Paginate $pages }}
+  {{ partials.Include "post-list.html" (dict "paginator" $paginator) }}
+  {{ partials.Include "pagination.html" (dict "paginator" $paginator) }}
+{{ end }}

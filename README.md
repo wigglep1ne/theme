@@ -2,7 +2,7 @@
 
 Shared presentation for the `aboutme` and `blog` Hugo sites.
 
-The theme contains the shared base, page and list layouts, navigation, metadata, analytics, CSS, JavaScript, and favicon files. Each site keeps its own homepage and section-specific layouts.
+The theme contains shared home, contact, page, post, taxonomy, and section layouts; content archetypes; navigation; metadata; analytics; CSS; JavaScript; and favicon files. Sites provide their content and configure layout behavior in Hugo configuration.
 
 ## Requirements
 
@@ -16,10 +16,14 @@ Add the pinned module to a site's `hugo.toml`:
 ```toml
 [[module.imports]]
   path = "github.com/wigglep1ne/theme"
-  version = "v0.1.2"
+  version = "v0.1.3"
 ```
 
-The site config provides its own title, author, description, social links, menus, and optional `brandURL`, Umami settings, and contact email.
+Each site config provides its title, author, description, social links, menus, and layout options. A profile home can set `params.home.layout = "profile"` and `params.home.links`; a blog can set `params.home.layout = "posts"`, `params.blog.section`, pagination, search, and taxonomy options. A contact page reads its endpoint, fields, public-key URL, and encryption options from `params.contact`, including the OpenPGP library URL and integrity value.
+
+The theme includes English interface text in `i18n/en.toml`. Sites can override those labels by defining the same translation IDs in their own `i18n` directory.
+
+Add a root page at `content/contact.md` to use the theme contact layout. Hugo resolves the theme's `default` and `posts` archetypes when a project does not provide its own archetype.
 
 The theme is licensed under GPL-3.0-only; see [LICENSE.txt](LICENSE.txt).
 

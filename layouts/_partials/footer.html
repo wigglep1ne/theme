@@ -5,7 +5,7 @@
   {{ with site.Params.twitter }}{{ $social = $social | append (dict "name" "Twitter" "url" .) }}{{ end }}
   {{ with site.Params.reddit }}{{ $social = $social | append (dict "name" "Reddit" "url" .) }}{{ end }}
   {{ if or site.Menus.footer $social }}
-  <nav class="footer-links" aria-label="Footer">
+  <nav class="footer-links" aria-label="{{ T "navigation_footer" }}">
     {{ range site.Menus.footer }}
     <a href="{{ .URL }}">{{ .Name }}</a>
     {{ end }}
@@ -14,5 +14,5 @@
     {{ end }}
   </nav>
   {{ end }}
-  <p>&copy; {{ now.Year }} {{ site.Params.author }}. All rights reserved.</p>
+  <p>&copy; {{ now.Year }} {{ site.Params.author }}. {{ T "copyright_all_rights_reserved" }}</p>
 </footer>

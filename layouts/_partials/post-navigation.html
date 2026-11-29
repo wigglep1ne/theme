@@ -1,0 +1,16 @@
+{{ if or .PrevInSection .NextInSection }}
+  <nav class="post-navigation" aria-label="{{ T "blog_navigation" }}">
+    {{ with .PrevInSection }}
+      <a class="post-navigation-link post-navigation-previous" rel="prev" href="{{ .RelPermalink }}">
+        <span>{{ T "blog_previous_post" }}</span>
+        <strong>{{ .LinkTitle }}</strong>
+      </a>
+    {{ end }}
+    {{ with .NextInSection }}
+      <a class="post-navigation-link post-navigation-next" rel="next" href="{{ .RelPermalink }}">
+        <span>{{ T "blog_next_post" }}</span>
+        <strong>{{ .LinkTitle }}</strong>
+      </a>
+    {{ end }}
+  </nav>
+{{ end }}

@@ -1,0 +1,19 @@
+{{ $blog := site.Params.blog | default dict }}
+{{ $section := $blog.section }}
+{{ $searchIndex := slice }}
+{{ range where site.RegularPages "Section" $section }}
+  {{ $searchIndex = $searchIndex | append (dict "title" .LinkTitle "url" .RelPermalink "summary" (.Summary | plainify) "content" .Plain) }}
+{{ end }}
+
+<section class="post-search" data-post-search>
+  <form role="search" data-post-search-form>
+    <label for="post-search-input">{{ T "blog_search_label" }}</label>
+    <input id="post-search-input" class="post-search-input" type="search" placeholder="{{ T "blog_search_placeholder" }}" autocomplete="off" data-post-search-input>
+  </form>
+  <div class="post-search-results"
+    data-post-search-results
+    data-label-one-result="{{ T "blog_search_one_result" }}"
+    data-label-many-results="{{ T "blog_search_many_results" }}"
+    data-label-no-results="{{ T "blog_search_no_results" }}" hidden></div>
+</section>
+<script type="application/json" id="post-search-index">{{ $searchIndex | jsonify | safeJS }}</script>

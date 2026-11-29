@@ -1,0 +1,9 @@
+{{ define "main" }}
+  {{ $home := site.Params.home | default dict }}
+  {{ $layout := $home.layout | default "profile" }}
+  {{ if eq $layout "posts" }}
+    {{ partials.Include "home/posts.html" (dict "page" . "home" $home) }}
+  {{ else }}
+    {{ partials.Include "home/profile.html" (dict "page" . "home" $home) }}
+  {{ end }}
+{{ end }}
