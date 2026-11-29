@@ -10,6 +10,19 @@
   const pagination = document.querySelector('[data-post-pagination]');
   let posts = [];
 
+  function toSafeHref(rawUrl) {
+    if (typeof rawUrl !== 'string') return '#';
+    try {
+      const parsed = new URL(rawUrl, window.location.origin);
+      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+        return parsed.href;
+      }
+    } catch {
+      return '#';
+    }
+    return '#';
+  }
+
   try {
     posts = JSON.parse(indexElement.textContent || '[]');
   } catch {
@@ -55,7 +68,7 @@
 
       const title = document.createElement('h2');
       const link = document.createElement('a');
-      link.href = post.url;
+      link.href = toSafeHref(post.url);
       link.textContent = post.title;
       title.appendChild(link);
       result.appendChild(title);
