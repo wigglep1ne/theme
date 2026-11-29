@@ -1,0 +1,12 @@
+# Changelog
+
+All notable changes to this project are documented here. This changelog follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-11-29
+
+### Added
+
+- Initial shared Hugo theme for `wigglep1ne.dev` and `blog.wigglep1ne.dev`.
+- Shared base, page, and list layouts, navigation, SEO metadata, Umami analytics, styles, and favicons.
