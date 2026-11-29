@@ -4,6 +4,13 @@ All notable changes to this project are documented here. This changelog follows 
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-11-29
+
+### Added
+
+- Move menu and theme controls into a bundled JavaScript asset.
+- Add the Go obfuscation command to the shared theme module.
+
 ## [0.1.0] - 2026-11-29
 
 ### Added

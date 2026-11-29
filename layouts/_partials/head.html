@@ -12,8 +12,7 @@
   :root { --bg: #fff; --fg: #222; }
   .dark { --bg: #1a1a1a; --fg: #eee; }
 </style>
-<script>
-  (function(){const t=localStorage.getItem('theme');if(t==='dark')document.documentElement.classList.add('dark');})();
-</script>
+{{ $js := resources.Get "assets/js/main.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
 {{ $css := resources.Get "assets/css/main.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">

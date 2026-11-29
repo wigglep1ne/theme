@@ -2,7 +2,7 @@
 
 Shared presentation for the `aboutme` and `blog` Hugo sites.
 
-The theme contains the shared base, page and list layouts, navigation, metadata, analytics, CSS, and favicon files. Each site keeps its own homepage and section-specific layouts.
+The theme contains the shared base, page and list layouts, navigation, metadata, analytics, CSS, JavaScript, and favicon files. Each site keeps its own homepage and section-specific layouts.
 
 ## Requirements
 
@@ -16,7 +16,7 @@ Add the pinned module to a site's `hugo.toml`:
 ```toml
 [[module.imports]]
   path = "github.com/wigglep1ne/theme"
-  version = "v0.1.0"
+  version = "v0.1.1"
 ```
 
 The site config provides its own title, author, description, social links, menus, and optional `brandURL`, Umami settings, and contact email.
@@ -32,3 +32,11 @@ HUGO_MODULE_REPLACEMENTS="github.com/wigglep1ne/theme -> ../theme" hugo server
 ```
 
 Cloudflare builds use the pinned public module version and do not need the sibling checkout.
+
+## Obfuscation command
+
+The module includes a command for obfuscating generated HTML, CSS, and JavaScript assets:
+
+```sh
+go run ./cmd/obfuscate -verbose ./public
+```
