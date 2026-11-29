@@ -4,6 +4,13 @@ All notable changes to this project are documented here. This changelog follows 
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-11-29
+
+### Added
+
+- Add contribution guidance, a code of conduct, and a security reporting policy.
+- Add GitHub issue and pull request templates, CODEOWNERS, and Dependabot configuration.
+
 ## [0.1.1] - 2026-11-29
 
 ### Added

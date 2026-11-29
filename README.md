@@ -16,7 +16,7 @@ Add the pinned module to a site's `hugo.toml`:
 ```toml
 [[module.imports]]
   path = "github.com/wigglep1ne/theme"
-  version = "v0.1.1"
+  version = "v0.1.2"
 ```
 
 The site config provides its own title, author, description, social links, menus, and optional `brandURL`, Umami settings, and contact email.
