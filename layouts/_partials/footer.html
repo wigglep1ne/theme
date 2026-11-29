@@ -1,0 +1,18 @@
+<footer>
+  {{ $social := slice }}
+  {{ with site.Params.github }}{{ $social = $social | append (dict "name" "GitHub" "url" .) }}{{ end }}
+  {{ with site.Params.linkedin }}{{ $social = $social | append (dict "name" "LinkedIn" "url" .) }}{{ end }}
+  {{ with site.Params.twitter }}{{ $social = $social | append (dict "name" "Twitter" "url" .) }}{{ end }}
+  {{ with site.Params.reddit }}{{ $social = $social | append (dict "name" "Reddit" "url" .) }}{{ end }}
+  {{ if or site.Menus.footer $social }}
+  <nav class="footer-links" aria-label="Footer">
+    {{ range site.Menus.footer }}
+    <a href="{{ .URL }}">{{ .Name }}</a>
+    {{ end }}
+    {{ range $social }}
+    <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a>
+    {{ end }}
+  </nav>
+  {{ end }}
+  <p>&copy; {{ now.Year }} {{ site.Params.author }}. All rights reserved.</p>
+</footer>

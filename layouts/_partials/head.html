@@ -1,0 +1,19 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
+<link rel="shortcut icon" href="{{ "static/favicon/favicon.ico" | relURL }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ "static/favicon/favicon-32x32.png" | relURL }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ "static/favicon/favicon-16x16.png" | relURL }}">
+<link rel="apple-touch-icon" href="{{ "static/favicon/apple-touch-icon.png" | relURL }}">
+<link rel="manifest" href="{{ "static/favicon/site.webmanifest" | relURL }}">
+{{ partials.Include "seo.html" . }}
+{{ partials.Include "umami.html" . }}
+<style>
+  :root { --bg: #fff; --fg: #222; }
+  .dark { --bg: #1a1a1a; --fg: #eee; }
+</style>
+<script>
+  (function(){const t=localStorage.getItem('theme');if(t==='dark')document.documentElement.classList.add('dark');})();
+</script>
+{{ $css := resources.Get "assets/css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">

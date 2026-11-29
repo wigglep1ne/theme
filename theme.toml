@@ -1,0 +1,6 @@
+name = "wigglep1ne"
+description = "Shared Hugo theme for wigglep1ne.dev and blog.wigglep1ne.dev."
+homepage = "https://github.com/wigglep1ne/theme"
+min_version = "0.170.1"
+license = "GPL-3.0-only"
+licenselink = "https://www.gnu.org/licenses/gpl-3.0.html"
